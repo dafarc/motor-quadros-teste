@@ -26,9 +26,25 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   // uma conta criada por e-mail e senha (ou anônima) direto na API do Supabase
   // poderia declarar um endereço da organização sem ser dona dele.
   // `app_metadata` é escrito só pelo servidor de Auth (o usuário não o altera).
+  // Atualização (D14): também entra quem confirmou o código enviado ao e-mail
+  // (provedor "email", método "otp"), porque digitar o código prova que a
+  // pessoa é dona da caixa. Login por senha continua recusado: o sistema não
+  // usa senha, e uma senha criada direto na API não provaria nada.
   if (claims.is_anonymous === true) return null;
   const providers = (claims.app_metadata as { providers?: unknown } | undefined)?.providers;
-  if (Array.isArray(providers) && !providers.includes("google")) return null;
+  if (
+    Array.isArray(providers) &&
+    !providers.some((p) => p === "google" || p === "email")
+  ) {
+    return null;
+  }
+  const amr = (claims as { amr?: unknown }).amr;
+  if (
+    Array.isArray(amr) &&
+    amr.some((a) => (a as { method?: unknown } | null)?.method === "password")
+  ) {
+    return null;
+  }
   return {
     id: claims.sub,
     email: claims.email,
