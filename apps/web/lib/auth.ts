@@ -1,11 +1,15 @@
 import { cache } from "react";
 
+import { loginMethodFromClaims, type LoginMethod } from "@motor/core";
+
 import { createClient } from "@/lib/supabase/server";
 
 export type SessionUser = {
   id: string;
   email: string | undefined;
   user_metadata: Record<string, unknown>;
+  /** Como a pessoa entrou nesta sessão. A senha tem uma regra a mais (ver lib/actor.ts). */
+  method: LoginMethod;
 };
 
 /**
@@ -21,34 +25,15 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims?.sub) return null;
-  // Só entra quem se identificou pelo Google. O acesso interno é decidido pelo
-  // domínio do e-mail, então o e-mail precisa ter sido confirmado pelo Google:
-  // uma conta criada por e-mail e senha (ou anônima) direto na API do Supabase
-  // poderia declarar um endereço da organização sem ser dona dele.
-  // `app_metadata` é escrito só pelo servidor de Auth (o usuário não o altera).
-  // Atualização (D14): também entra quem confirmou o código enviado ao e-mail
-  // (provedor "email", método "otp"), porque digitar o código prova que a
-  // pessoa é dona da caixa. Login por senha continua recusado: o sistema não
-  // usa senha, e uma senha criada direto na API não provaria nada.
-  if (claims.is_anonymous === true) return null;
-  const providers = (claims.app_metadata as { providers?: unknown } | undefined)?.providers;
-  if (
-    Array.isArray(providers) &&
-    !providers.some((p) => p === "google" || p === "email")
-  ) {
-    return null;
-  }
-  const amr = (claims as { amr?: unknown }).amr;
-  if (
-    Array.isArray(amr) &&
-    amr.some((a) => (a as { method?: unknown } | null)?.method === "password")
-  ) {
-    return null;
-  }
+  // Entra quem se identificou pelo Google, pelo código enviado ao e-mail ou por
+  // senha. A regra e o motivo de a senha ser tratada à parte estão no core.
+  const method = loginMethodFromClaims(claims);
+  if (!method) return null;
   return {
     id: claims.sub,
     email: claims.email,
     user_metadata: (claims.user_metadata as Record<string, unknown> | undefined) ?? {},
+    method,
   };
 });
 

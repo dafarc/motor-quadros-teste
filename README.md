@@ -35,7 +35,7 @@ Sem as três variáveis do Supabase o sistema não sobe. Nenhuma chave fica no r
 
 1. Num projeto Supabase novo e vazio, rode `infra/migrations/0001_esquema_inicial.sql` e depois `0002_endurecimento_supabase.sql`. (Já feito no projeto de teste `motor-quadros-teste`, em São Paulo.)
 2. Edite o nome e o domínio em `infra/seeds/0001_empresa.sql` e rode.
-3. Configure o login com Google no painel do Supabase (Authentication → Providers).
+3. No painel do Supabase, cole os e-mails de entrada (`infra/emails/README.md`) e, se for usar, configure o login com Google (Authentication → Providers).
 4. O primeiro usuário interno que entrar vira Gestor.
 
 ## Hospedagem
