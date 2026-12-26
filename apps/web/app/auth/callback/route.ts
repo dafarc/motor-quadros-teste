@@ -12,7 +12,7 @@ function safeNext(raw: string | null): string {
   return raw.startsWith("/") && !raw.startsWith("//") ? raw : "/board";
 }
 
-/** Callback do OAuth: troca o `code` por sessão e redireciona. */
+/** Chegada do link do e-mail ou do Google: troca o `code` por sessão e redireciona. */
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");

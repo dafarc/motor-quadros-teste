@@ -4,6 +4,7 @@ import {
   asId,
   assertCan,
   ForbiddenError,
+  passwordLoginAllowed,
   UnauthorizedError,
   type Action,
   type Actor,
@@ -123,6 +124,11 @@ export const provisionAndGetActor = cache(async (): Promise<Actor | null> => {
   // consentimento do Google para fora da organização deixaria qualquer conta
   // Google do mundo virar usuário desta base só por descobrir a URL.
   if (!internal && !existing) return null;
+
+  // Senha não prova que a pessoa é dona do e-mail, então não abre a porta pelo
+  // domínio nem assume um cadastro de mesmo e-mail: só entra a própria conta
+  // que a gestão cadastrou.
+  if (su.method === "password" && !passwordLoginAllowed(su.id, existing)) return null;
 
   // Acesso revogado continua revogado — arquivar precisa valer no login, senão
   // a pessoa desligada volta a entrar sozinha no próximo acesso.

@@ -4,7 +4,7 @@ import { APP_NAME } from "@/lib/brand";
 export const dynamic = "force-dynamic";
 
 /**
- * Autenticou no Google, mas não tem acesso a esta base.
+ * Entrou, mas não tem acesso a esta base.
  *
  * Fica FORA do grupo (app) de propósito: o shell autenticado redireciona para
  * cá quando não há usuário provisionado, e se esta página usasse aquele layout
@@ -33,12 +33,15 @@ export default async function SemAcessoPage() {
         </p>
       </div>
 
-      <a
-        href="/auth/signout"
-        className="self-start rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50"
-      >
-        Sair e entrar com outra conta
-      </a>
+      {/* A rota de saída só aceita POST: um link simples daria erro. */}
+      <form action="/auth/signout" method="post" className="self-start">
+        <button
+          type="submit"
+          className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50"
+        >
+          Sair e entrar com outra conta
+        </button>
+      </form>
     </main>
   );
 }

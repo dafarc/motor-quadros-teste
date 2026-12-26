@@ -45,6 +45,15 @@ Herdado da origem: as imagens coladas na descrição de um cartão vão para um 
 
 `apps/web/lib/roles/cargos.ts` ainda traz os cargos da origem (Diretor Geral, Diretor Administrativo, Gestor Financeiro, Coordenador, Solicitante, Estagiário). Falta definir a lista do motor. Ela vai importar para "quem aprova" na fase 1.
 
+### 7-A. Entrada por senha (26/12, pedido do David)
+
+A decisão D14 era entrar por código, sem senha. O David pediu a senha ao lado do código. O que mudou e o que depende do painel do Supabase:
+
+- A senha não prova que a pessoa é dona do e-mail. Por isso ela só vale para a conta que a gestão cadastrou, com o mesmo id (`packages/core/src/auth/session.ts` e `apps/web/lib/actor.ts`). Código e Google seguem como antes.
+- "Esqueci ou ainda não tenho senha" manda um código e leva a `/definir-senha`. Serve também para quem foi cadastrado sem senha.
+- No painel: manter o cadastro aberto desligado; colar os dois modelos de `infra/emails`; liberar `/auth/callback` com parâmetros em Redirect URLs (por exemplo `https://<endereço>/**`); pedir 8 caracteres ou mais e ligar a proteção contra senhas vazadas.
+- Ainda não existe segunda confirmação (MFA) para quem entra por senha.
+
 ## Para fazer, sem decisão pendente
 
 ### 8. Dados para criar a empresa de teste e ligar o login
