@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-import { createBoard } from "@/lib/board/actions";
+import { createBoard } from "@/app/auth/previa/fakes";
 import { BOARD_TEMPLATES } from "@/lib/board/templates";
 
 /** Os modelos e, por último, o quadro em branco (criar sem modelo). */
@@ -48,7 +48,7 @@ export function CreateFirstBoard() {
     try {
       const id = await createBoard(name, templateId || undefined);
       // Continua ocupado até o quadro abrir, para um segundo clique não criar outro.
-      router.push(`/board?board=${id}`);
+      router.push(`/auth/previa?board=${id}`);
     } catch {
       // Em produção o Next esconde o texto do erro do servidor; a mensagem é genérica.
       setError("Não foi possível criar o quadro. Recarregue a página e tente de novo.");

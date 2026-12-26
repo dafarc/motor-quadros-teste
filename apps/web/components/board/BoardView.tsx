@@ -17,7 +17,8 @@ import { MobileBoard } from "./MobileBoard";
 import { ListView } from "./ListView";
 import { NewCardDialog } from "./NewCardDialog";
 import { PipelineSelector } from "./PipelineSelector";
-import { createCardInStage, loadCardPage, loadListData, moveCard } from "@/lib/board/actions";
+import { loadCardPage, loadListData } from "@/lib/board/actions";
+import { createCardInStage, moveCard } from "@/app/auth/previa/fakes";
 import { memberView } from "@/lib/board/avatar";
 import {
   applyCardRow,
