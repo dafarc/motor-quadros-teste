@@ -8,7 +8,7 @@ import { APP_NAME } from "@/lib/brand";
 /** Peças das telas de fora do sistema (entrada e senha), com o visual de globals.css. */
 
 export const authInput =
-  "min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/15";
+  "min-h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-primary";
 export const authPrimary =
   "min-h-11 w-full rounded-lg bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-high disabled:opacity-50";
 export const authSecondary =
@@ -26,7 +26,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center bg-neutral-50 px-4 py-10">
+    <main data-auth-shell className="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-4 flex items-center gap-2.5 px-1">
           <span aria-hidden className="flex h-[18px] items-start gap-[3px]">

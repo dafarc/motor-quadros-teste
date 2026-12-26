@@ -122,6 +122,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Telas de entrada: fundo cinza-claro. Vai no body, e não na tela, para cobrir
+   também o espaço reservado à barra de rolagem. */
+body:has([data-auth-shell]) {
+  background: var(--color-neutral-50);
+}
+
 /* Padrão dos títulos. Em @layer base para que uma cor pedida na própria tela
    (ex.: text-white sobre fundo azul) prevaleça; fora da camada esta regra
    vencia as classes utilitárias e o título sumia no fundo escuro. */

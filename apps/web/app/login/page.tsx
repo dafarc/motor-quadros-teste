@@ -92,6 +92,7 @@ export default function LoginPage() {
     }
     setLoading(true);
     setError(null);
+    setPassword("");
     const auth = createClient().auth;
     // O e-mail traz o código e também um link; o link cai no callback.
     const { error } =
@@ -107,7 +108,6 @@ export default function LoginPage() {
       return;
     }
     setEmail(addr);
-    setPassword("");
     setCode("");
     setPurpose(why);
     setStep("code");
@@ -275,7 +275,7 @@ export default function LoginPage() {
           disabled={loading || !email.trim() || !password}
           className={authPrimary}
         >
-          {loading ? "Aguarde…" : "Entrar"}
+          {loading && password ? "Entrando…" : "Entrar"}
         </button>
       </form>
 
@@ -287,7 +287,7 @@ export default function LoginPage() {
 
       <div className="flex flex-col gap-3">
         <button type="button" onClick={() => sendCode("login")} disabled={loading} className={authSecondary}>
-          Receber um código por e-mail
+          {loading && !password ? "Enviando…" : "Receber um código por e-mail"}
         </button>
         {GOOGLE_ENABLED && (
           <button type="button" onClick={signInWithGoogle} disabled={loading} className={authSecondary}>
