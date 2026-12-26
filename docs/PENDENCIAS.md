@@ -32,11 +32,12 @@ O David recriou o `motor-quadros-teste` em São Paulo. O esquema (`0001`) e o en
 
 Herdado da origem: as imagens coladas na descrição de um cartão vão para um balde público do Supabase. Quem tiver o endereço de uma imagem abre sem login. Para um sistema com dados de clientes, recomendo balde privado com endereço assinado. É mudança de código, fase 1.
 
-### 6. Etapas e propriedades de dois modelos
+### 6. Etapas e propriedades de três modelos
 
-"Acompanhamento de demandas" e "Registro de reclamação" foram montados como proposta em `apps/web/lib/board/templates.ts`. Falta o David ver e ajustar.
+"Comercial" (26/12), "Acompanhamento de demandas" e "Registro de reclamação" foram montados como proposta em `apps/web/lib/board/templates.ts`. Falta o David ver e ajustar.
 
-- **Acompanhamento de demandas:** Recebida → Em análise → Em andamento → Aguardando retorno → Concluída. Propriedades: área solicitante, urgência, o que precisa.
+- **Comercial:** Novo contato → Qualificação → Proposta enviada → Negociação → Ganho ou Perdido. Propriedades: telefone ou e-mail, origem, valor da proposta, próximo contato, motivo da perda.
+- **Acompanhamento de demandas** (cobre os processos internos): Recebida → Em análise → Em andamento → Aguardando retorno → Concluída. Propriedades: área solicitante, urgência, o que precisa.
 - **Registro de reclamação:** Registrada → Em apuração → Resposta ao cliente → Resolvida. Propriedades: cliente, canal, gravidade, o que aconteceu, solução dada.
 
 "Quadro em branco" passou a nascer sem nenhuma etapa. Na origem, "em branco" criava A fazer, Fazendo e Feito, que agora é o modelo "Processo simples".

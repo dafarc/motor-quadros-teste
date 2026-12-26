@@ -358,6 +358,13 @@ export function KanbanBoard({
         setDragging(null);
       }}
     >
+      {stages.length === 0 && (
+        <p className="mb-3 text-sm text-neutral-600">
+          {canConfigure
+            ? "Este quadro ainda não tem etapas. Crie a primeira para começar a adicionar cards."
+            : "Este quadro ainda não tem etapas."}
+        </p>
+      )}
       <div className="flex gap-3 overflow-x-auto pb-4 md:overflow-visible">
         {stages.map((stage, i) => (
           <Column

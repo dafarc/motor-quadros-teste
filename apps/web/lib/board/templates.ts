@@ -21,10 +21,10 @@ export interface BoardTemplate {
 }
 
 /**
- * Os modelos da primeira versão (decisão do David, 27/11/2026). Com o "Quadro
- * em branco", que é criar sem modelo, são quatro opções.
- * As etapas e propriedades de "Acompanhamento de demandas" e "Registro de
- * reclamação" são PROPOSTA: o David ainda precisa ver e confirmar.
+ * Os modelos da primeira versão (decisão do David, 27/11/2026), mais o
+ * "Comercial" (pedido em 26/12/2026). O "Quadro em branco" é criar sem modelo.
+ * As etapas e propriedades de "Comercial", "Acompanhamento de demandas" e
+ * "Registro de reclamação" são PROPOSTA: o David ainda precisa ver e confirmar.
  * Nenhum modelo nasce com o cronômetro ligado.
  */
 export const BOARD_TEMPLATES: BoardTemplate[] = [
@@ -41,10 +41,38 @@ export const BOARD_TEMPLATES: BoardTemplate[] = [
     options: { myTasks: true },
   },
   {
+    id: "comercial",
+    label: "Comercial",
+    description:
+      "Vendas, do contato ao fechamento: Novo contato → Qualificação → Proposta enviada → Negociação → Ganho ou Perdido.",
+    stages: [
+      { name: "Novo contato", category: "backlog" },
+      { name: "Qualificação", category: "in_progress" },
+      { name: "Proposta enviada", category: "in_progress" },
+      { name: "Negociação", category: "in_progress" },
+      { name: "Ganho", category: "done" },
+      { name: "Perdido", category: "done" },
+    ],
+    fields: [
+      { name: "Telefone ou e-mail", type: "text", showOnCreate: true },
+      {
+        name: "Origem",
+        type: "select",
+        options: ["Indicação", "Instagram", "WhatsApp", "Site", "Outra"],
+        showOnCard: true,
+        showOnCreate: true,
+      },
+      { name: "Valor da proposta (R$)", type: "number", showOnCard: true },
+      { name: "Próximo contato", type: "date", showOnCard: true },
+      { name: "Motivo da perda", type: "text" },
+    ],
+    options: { myTasks: true },
+  },
+  {
     id: "acompanhamento_demandas",
     label: "Acompanhamento de demandas",
     description:
-      "Pedidos de uma área para outra: Recebida → Em análise → Em andamento → Aguardando retorno → Concluída.",
+      "Processos internos, com pedidos de uma área para outra: Recebida → Em análise → Em andamento → Aguardando retorno → Concluída.",
     stages: [
       { name: "Recebida", category: "backlog" },
       { name: "Em análise", category: "review" },
