@@ -611,7 +611,8 @@ export function BoardView({
               Lista
             </ToggleButton>
           </div>
-          <NewCardDialog canCreate={caps.create} optimistic={optimistic} />
+          {/* Sem etapa não há onde pôr o card: o servidor recusaria. */}
+          {board.stages.length > 0 && <NewCardDialog canCreate={caps.create} optimistic={optimistic} />}
         </div>
       </header>
 

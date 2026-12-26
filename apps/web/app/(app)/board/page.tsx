@@ -1,6 +1,8 @@
+import { KanbanSquare } from "lucide-react";
 import { redirect } from "next/navigation";
 
 import { BoardView } from "@/components/board/BoardView";
+import { CreateFirstBoard } from "@/components/board/CreateFirstBoard";
 import { IntakeForm } from "@/components/board/IntakeForm";
 import { canManageAlcadas, provisionAndGetActor } from "@/lib/actor";
 import { loadIntakeForm } from "@/lib/board/intake";
@@ -46,6 +48,23 @@ export default async function BoardPage({
         <p className="mt-2 text-sm text-secondary">
           Este pipeline não existe ou você não tem acesso a ele. Peça acesso à gestão.
         </p>
+      </div>
+    );
+  }
+  if (!board && actor?.isInternal && actor.permissions.has("board:configure")) {
+    // Pessoa interna que pode criar quadros enxerga todos os da empresa (RLS):
+    // se não veio nenhum, é porque não há nenhum aberto. Começa por aqui.
+    // Externo fica de fora porque não enxergaria o quadro que criasse.
+    return (
+      <div className="mx-auto flex min-h-[calc(100dvh-var(--bottom-nav))] max-w-md flex-col items-center justify-center p-8 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white">
+          <KanbanSquare className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <h1 className="mt-5 text-2xl">Crie o primeiro quadro</h1>
+        <p className="mb-6 mt-2 text-sm text-secondary">
+          Escolha um modelo pronto, como comercial ou processos internos, e comece com as etapas já montadas.
+        </p>
+        <CreateFirstBoard />
       </div>
     );
   }

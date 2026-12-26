@@ -1,6 +1,7 @@
 import { KanbanSquare } from "lucide-react";
 import Link from "next/link";
 
+import { CreateFirstBoard } from "@/components/board/CreateFirstBoard";
 import { InstallHint } from "@/components/shell/InstallHint";
 import { Shortcuts } from "@/components/home/Shortcuts";
 import { provisionAndGetActor } from "@/lib/actor";
@@ -26,6 +27,16 @@ export default async function Home() {
       <p className="mt-2 max-w-xl text-secondary">
         Quadros, conversas e avisos da equipe num só lugar.
       </p>
+
+      {canManage && actor?.isInternal && boards.length === 0 && (
+        <section className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-(color:--tint-lime-line) bg-(--tint-lime) p-5">
+          <div>
+            <h2 className="text-lg">Comece pelo primeiro quadro</h2>
+            <p className="mt-1 text-sm text-secondary">Escolha um modelo pronto e já saia com as etapas montadas.</p>
+          </div>
+          <CreateFirstBoard />
+        </section>
+      )}
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <Link
